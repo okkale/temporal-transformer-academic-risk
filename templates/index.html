@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporal Transformer — Academic Risk Prediction (OULAD)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --ink:#e8eaed; --muted:#9aa3b2; --accent:#e0575b; --accent2:#5b8fd6; --ok:#4fa96a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:14px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:26px 30px 18px;border-bottom:1px solid var(--line)}
+  h1{margin:0 0 6px;font-size:20px;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:13px}
+  main{padding:22px 30px 60px;max-width:1280px}
+  .grid{display:grid;gap:18px}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .card .v{font-size:22px;font-weight:600;margin-top:4px}
+  h2{font-size:15px;margin:26px 0 12px;font-weight:600;letter-spacing:.02em}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  tr.best td{color:#fff;background:rgba(224,87,91,.10)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .two{grid-template-columns:1.15fr .85fr}
+  select,button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+                border-radius:8px;padding:8px 11px;font-size:13px}
+  button{cursor:pointer}
+  button:hover{border-color:#3d4552}
+  .prob{font-size:34px;font-weight:700;margin:2px 0 0}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill.risk{background:rgba(224,87,91,.16);color:#ff8b8e}
+  .pill.safe{background:rgba(79,169,106,.16);color:#79c992}
+  .bar{background:var(--panel2);height:5px;border-radius:3px;overflow:hidden;margin-top:8px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+  .hint{color:var(--muted);font-size:12.5px}
+  canvas{max-height:280px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Temporal Transformer for Academic Risk Prediction</h1>
+  <div class="sub">Longitudinal analysis on the Open University Learning Analytics Dataset (OULAD)</div>
+</header>
+
+<main>
+  <div class="grid cards" id="cards"></div>
+
+  <h2>Model Performance Comparison</h2>
+  <div class="panel">
+    <table id="comparison"><thead>
+      <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>Rel. Train Time</th></tr>
+    </thead><tbody></tbody></table>
+  </div>
+
+  <h2>Student Risk Scoring</h2>
+  <div class="grid two">
+    <div class="panel">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <select id="student"></select>
+        <button id="go">Score student</button>
+        <span class="hint" id="actual"></span>
+      </div>
+      <div style="margin-top:18px">
+        <div class="k hint">Predicted at-risk probability</div>
+        <div class="prob" id="prob">—</div>
+        <div class="bar"><i id="probbar" style="width:0"></i></div>
+        <div style="margin-top:10px" id="verdict"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="hint">Attention weights by semester week (Weeks 6–8 highlighted)</div>
+      <canvas id="attn"></canvas>
+    </div>
+  </div>
+
+  <h2>Weekly Learning Trajectory</h2>
+  <div class="panel"><canvas id="traj"></canvas></div>
+</main>
+
+<script>
+let OVERVIEW = null;
+const fmt = (x,n=3)=> (x==null? "—" : Number(x).toFixed(n));
+
+async function boot(){
+  OVERVIEW = await (await fetch('/api/overview')).json();
+  const d = OVERVIEW.dataset;
+  document.getElementById('cards').innerHTML = [
+    ['Total students', d.students.toLocaleString()],
+    ['Courses / Modules', `${d.courses} / ${d.modules}`],
+    ['Assessment records', d.assessment_records.toLocaleString()],
+    ['VLE interactions', (d.vle_interactions/1e6).toFixed(2)+' M'],
+    ['Modelled sequences', OVERVIEW.n_students.toLocaleString()],
+    ['At-risk rate', (OVERVIEW.at_risk_rate*100).toFixed(1)+'%'],
+  ].map(([k,v])=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+  const tb = document.querySelector('#comparison tbody');
+  const best = Math.max(...OVERVIEW.comparison.map(r=>r.accuracy));
+  tb.innerHTML = OVERVIEW.comparison.map(r=>`
+    <tr class="${r.accuracy===best?'best':''}">
+      <td>${r.model.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())}</td>
+      <td>${fmt(r.accuracy)}</td><td>${fmt(r.precision)}</td><td>${fmt(r.recall)}</td>
+      <td>${fmt(r.f1)}</td><td>${fmt(r.roc_auc)}</td>
+      <td>${r.relative_train_time!=null? r.relative_train_time+'×' : '—'}</td>
+    </tr>`).join('');
+
+  const students = await (await fetch('/api/students')).json();
+  const sel = document.getElementById('student');
+  sel.innerHTML = students.map((s,i)=>
+    `<option value="${i}">#${i+1} · ${s.code_module} ${s.code_presentation} · student ${s.id_student}</option>`).join('');
+  document.getElementById('go').onclick = score;
+  score();
+}
+
+let attnChart=null, trajChart=null;
+async function score(){
+  const i = document.getElementById('student').value;
+  const r = await (await fetch('/api/predict/'+i)).json();
+  if(r.error){ return; }
+  document.getElementById('prob').textContent = (r.at_risk_probability*100).toFixed(1)+'%';
+  document.getElementById('probbar').style.width = (r.at_risk_probability*100)+'%';
+  document.getElementById('verdict').innerHTML = r.predicted_label
+    ? '<span class="pill risk">AT RISK</span>'
+    : '<span class="pill safe">NOT AT RISK</span>';
+  document.getElementById('actual').textContent =
+    `actual outcome: ${r.final_result} · decision threshold ${(r.threshold*100).toFixed(1)}%`;
+
+  const weeks = Array.from({length:12},(_,k)=>'W'+(k+1));
+  const colours = weeks.map((_,k)=> (k>=5 && k<=7) ? 'rgba(224,87,91,.85)' : 'rgba(91,143,214,.75)');
+
+  if(attnChart) attnChart.destroy();
+  attnChart = new Chart(document.getElementById('attn'), {
+    type:'bar',
+    data:{labels:weeks,datasets:[{data:r.attention_weights,backgroundColor:colours,borderRadius:3}]},
+    options:{plugins:{legend:{display:false}},scales:{
+      x:{grid:{display:false},ticks:{color:'#9aa3b2'}},
+      y:{grid:{color:'#2a2f3a'},ticks:{color:'#9aa3b2'}}}}
+  });
+
+  if(trajChart) trajChart.destroy();
+  trajChart = new Chart(document.getElementById('traj'), {
+    type:'line',
+    data:{labels:weeks,datasets:[
+      {label:'Clicks on materials',data:r.weekly_clicks,borderColor:'#5b8fd6',
+       backgroundColor:'rgba(91,143,214,.15)',fill:true,tension:.3,yAxisID:'y'},
+      {label:'Active login days',data:r.weekly_login_days,borderColor:'#4fa96a',
+       backgroundColor:'rgba(79,169,106,.12)',tension:.3,yAxisID:'y'},
+      {label:'Mean assignment score',data:r.weekly_scores,borderColor:'#e0575b',
+       backgroundColor:'rgba(224,87,91,.10)',borderDash:[5,4],tension:.3,yAxisID:'y'},
+    ]},
+    options:{interaction:{mode:'index',intersect:false},
+      plugins:{legend:{labels:{color:'#9aa3b2',boxWidth:12}}},
+      scales:{x:{grid:{display:false},ticks:{color:'#9aa3b2'}},
+              y:{grid:{color:'#2a2f3a'},ticks:{color:'#9aa3b2'}}}}
+  });
+}
+boot();
+</script>
+</body>
+</html>
