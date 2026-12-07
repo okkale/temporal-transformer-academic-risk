@@ -1,0 +1,59 @@
+=== Table 5: feature contribution ===
+  Academic Only
+      ep 10  val AUC 0.9673  best 0.9699
+      ep 10  val AUC 0.9694  best 0.9699
+      ep 10  val AUC 0.9587  best 0.9587
+      ep 10  val AUC 0.9682  best 0.9693
+      ep 10  val AUC 0.9743  best 0.9743
+  Behavioural Only
+      ep 10  val AUC 0.9490  best 0.9495
+      ep 10  val AUC 0.9453  best 0.9453
+      ep 10  val AUC 0.9430  best 0.9508
+      ep 10  val AUC 0.9492  best 0.9492
+      ep 10  val AUC 0.9574  best 0.9574
+  Academic + Behavioural
+      ep 10  val AUC 0.9727  best 0.9727
+      ep 10  val AUC 0.9705  best 0.9705
+      ep 10  val AUC 0.9643  best 0.9659
+      ep 10  val AUC 0.9726  best 0.9726
+      ep 10  val AUC 0.9770  best 0.9770
+  Academic + Behavioural + Time
+      ep 10  val AUC 0.9694  best 0.9694
+      ep 10  val AUC 0.9754  best 0.9754
+      ep 10  val AUC 0.9694  best 0.9694
+      ep 10  val AUC 0.9760  best 0.9760
+      ep 10  val AUC 0.9817  best 0.9817
+
+=== Table 6: ablation study ===
+  Without Positional Encoding
+      ep 10  val AUC 0.9777  best 0.9777
+      ep 10  val AUC 0.9800  best 0.9800
+      ep 10  val AUC 0.9734  best 0.9739
+      ep 10  val AUC 0.9795  best 0.9795
+      ep 10  val AUC 0.9839  best 0.9839
+  Single-Head Attention
+      ep 10  val AUC 0.9718  best 0.9718
+      ep 10  val AUC 0.9745  best 0.9745
+      ep 10  val AUC 0.9670  best 0.9675
+      ep 10  val AUC 0.9765  best 0.9765
+      ep 10  val AUC 0.9794  best 0.9794
+  Without Behavioural Features
+      ep 10  val AUC 0.9690  best 0.9690
+      ep 10  val AUC 0.9708  best 0.9722
+      ep 10  val AUC 0.9674  best 0.9680
+      ep 10  val AUC 0.9740  best 0.9749
+      ep 10  val AUC 0.9795  best 0.9795
+  Without Academic Features
+      ep 10  val AUC 0.9477  best 0.9477
+      ep 10  val AUC 0.9498  best 0.9507
+      ep 10  val AUC 0.9533  best 0.9543
+      ep 10  val AUC 0.9526  best 0.9526
+      ep 10  val AUC 0.9581  best 0.9581
+  Full Temporal Transformer
+      ep 10  val AUC 0.9732  best 0.9733
+      ep 10  val AUC 0.9756  best 0.9756
+      ep 10  val AUC 0.9685  best 0.9685
+      ep 10  val AUC 0.9742  best 0.9745
+      ep 10  val AUC 0.9802  best 0.9802
+
+wrote results\ablation.json

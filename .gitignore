@@ -1,10 +1,5 @@
-models/*.pt
-models/*.json
-data/raw/
-data/processed/
-results/*.json
-results/*.log
-figures/*.png
+
 __pycache__/
 *.pyc
 paper/
+data/

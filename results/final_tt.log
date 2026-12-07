@@ -1,0 +1,39 @@
+task: at-risk = Fail or Withdrawn | 17,208/32,593 = 52.80%
+
+===== FULL SEMESTER (weeks 1-12) =====
+      ep 10  val AUC 0.9845  best 0.9845
+      ep 20  val AUC 0.9865  best 0.9865
+  [temporal_transformer] fold 1  acc 0.951 f1 0.952 auc 0.987
+      ep 10  val AUC 0.9843  best 0.9847
+      ep 20  val AUC 0.9857  best 0.9859
+  [temporal_transformer] fold 2  acc 0.947 f1 0.949 auc 0.987
+      ep 10  val AUC 0.9871  best 0.9871
+      ep 20  val AUC 0.9881  best 0.9882
+  [temporal_transformer] fold 3  acc 0.954 f1 0.955 auc 0.986
+      ep 10  val AUC 0.9872  best 0.9872
+      ep 20  val AUC 0.9883  best 0.9883
+  [temporal_transformer] fold 4  acc 0.950 f1 0.951 auc 0.987
+      ep 10  val AUC 0.9833  best 0.9833
+      ep 20  val AUC 0.9843  best 0.9843
+  [temporal_transformer] fold 5  acc 0.947 f1 0.949 auc 0.986
+  [temporal_transformer] DONE  acc 0.9497 f1 0.9510 auc 0.9868  CM [[15026, 359], [1281, 15927]]
+
+===== EARLY PREDICTION (weeks 1-8) =====
+      ep 10  val AUC 0.9629  best 0.9629
+      ep 20  val AUC 0.9640  best 0.9640
+  [temporal_transformer] fold 1  acc 0.912 f1 0.912 auc 0.968
+      ep 10  val AUC 0.9632  best 0.9632
+      ep 20  val AUC 0.9639  best 0.9639
+  [temporal_transformer] fold 2  acc 0.909 f1 0.911 auc 0.967
+      ep 10  val AUC 0.9667  best 0.9667
+      ep 20  val AUC 0.9666  best 0.9672
+  [temporal_transformer] fold 3  acc 0.906 f1 0.907 auc 0.962
+      ep 10  val AUC 0.9679  best 0.9685
+      ep 20  val AUC 0.9695  best 0.9695
+  [temporal_transformer] fold 4  acc 0.911 f1 0.913 auc 0.967
+      ep 10  val AUC 0.9562  best 0.9571
+      ep 20  val AUC 0.9576  best 0.9579
+  [temporal_transformer] fold 5  acc 0.899 f1 0.902 auc 0.966
+  [temporal_transformer] DONE  acc 0.9073 f1 0.9091 auc 0.9661  CM [[14471, 914], [2106, 15102]]
+
+wrote results/final_tt.json

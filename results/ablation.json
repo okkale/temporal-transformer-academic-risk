@@ -1,0 +1,162 @@
+{
+  "table5": {
+    "Academic Only": {
+      "accuracy": 0.92609375,
+      "precision": 0.9629865714079873,
+      "f1": 0.9274152372466087,
+      "roc_auc": 0.9712915223744474,
+      "threshold": 0.43244425640968825,
+      "confusion_matrix": [
+        [
+          2904,
+          117
+        ],
+        [
+          356,
+          3023
+        ]
+      ]
+    },
+    "Behavioural Only": {
+      "accuracy": 0.9134375,
+      "precision": 0.9546077179934752,
+      "f1": 0.914606417510246,
+      "roc_auc": 0.9576248846208602,
+      "threshold": 0.48546352560825684,
+      "confusion_matrix": [
+        [
+          2877,
+          144
+        ],
+        [
+          410,
+          2969
+        ]
+      ]
+    },
+    "Academic + Behavioural": {
+      "accuracy": 0.93296875,
+      "precision": 0.9698127301157973,
+      "f1": 0.9341972384988806,
+      "roc_auc": 0.9756541292867208,
+      "threshold": 0.4166816191288394,
+      "confusion_matrix": [
+        [
+          2926,
+          95
+        ],
+        [
+          334,
+          3045
+        ]
+      ]
+    },
+    "Academic + Behavioural + Time": {
+      "accuracy": 0.93421875,
+      "precision": 0.9670707384485713,
+      "f1": 0.9356645511064972,
+      "roc_auc": 0.9796737721581931,
+      "threshold": 0.4033094312969164,
+      "confusion_matrix": [
+        [
+          2916,
+          105
+        ],
+        [
+          316,
+          3063
+        ]
+      ]
+    }
+  },
+  "table6": {
+    "Without Positional Encoding": {
+      "accuracy": 0.9375,
+      "precision": 0.96838542898019,
+      "f1": 0.9390598796204369,
+      "roc_auc": 0.9825985132415965,
+      "threshold": 0.41329192713004864,
+      "confusion_matrix": [
+        [
+          2919,
+          102
+        ],
+        [
+          298,
+          3081
+        ]
+      ]
+    },
+    "Single-Head Attention": {
+      "accuracy": 0.93421875,
+      "precision": 0.9714242311143432,
+      "f1": 0.9353894646793671,
+      "roc_auc": 0.9784787521131706,
+      "threshold": 0.43655974933517044,
+      "confusion_matrix": [
+        [
+          2931,
+          90
+        ],
+        [
+          331,
+          3048
+        ]
+      ]
+    },
+    "Without Behavioural Features": {
+      "accuracy": 0.9310937499999999,
+      "precision": 0.9652666755765635,
+      "f1": 0.932571832640517,
+      "roc_auc": 0.9773109468948954,
+      "threshold": 0.44819174211744084,
+      "confusion_matrix": [
+        [
+          2909,
+          112
+        ],
+        [
+          329,
+          3050
+        ]
+      ]
+    },
+    "Without Academic Features": {
+      "accuracy": 0.9184374999999999,
+      "precision": 0.9667373984155724,
+      "f1": 0.9188144354324572,
+      "roc_auc": 0.9584627347667384,
+      "threshold": 0.3644835425530995,
+      "confusion_matrix": [
+        [
+          2918,
+          103
+        ],
+        [
+          419,
+          2960
+        ]
+      ]
+    },
+    "Full Temporal Transformer": {
+      "accuracy": 0.93484375,
+      "precision": 0.9662968992472785,
+      "f1": 0.9363970422258859,
+      "roc_auc": 0.98044572894923,
+      "threshold": 0.40579736233796915,
+      "confusion_matrix": [
+        [
+          2913,
+          108
+        ],
+        [
+          309,
+          3070
+        ]
+      ]
+    }
+  },
+  "cohort": 6400,
+  "folds": 5,
+  "epochs": 15
+}

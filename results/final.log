@@ -1,0 +1,9 @@
+task: at-risk = Fail or Withdrawn | 17,208/32,593 = 52.80%
+
+===== FULL SEMESTER (weeks 1-12) =====
+      ep 10  val AUC 0.9855  best 0.9855
+      ep 20  val AUC 0.9864  best 0.9866
+      ep 30  val AUC 0.9855  best 0.9866
+      early stop at ep 30 (val AUC 0.9866)
+  [temporal_transformer] fold 1  acc 0.947 f1 0.949 auc 0.986
+      ep 10  val AUC 0.9842  best 0.9842

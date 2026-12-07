@@ -1,0 +1,158 @@
+cohort 6400 sequences | at-risk 1423 (22.23%)
+
+=== logistic_regression ===
+  [logistic_regression] fold 1/5  train 4096  val 1024  test 1280
+    -> acc 0.699 prec 0.408 rec 0.792 f1 0.539 auc 0.782  (0.0s)
+  [logistic_regression] fold 2/5  train 4096  val 1024  test 1280
+    -> acc 0.698 prec 0.409 rec 0.813 f1 0.544 auc 0.807  (0.0s)
+  [logistic_regression] fold 3/5  train 4096  val 1024  test 1280
+    -> acc 0.741 prec 0.448 rec 0.691 f1 0.543 auc 0.805  (0.0s)
+  [logistic_regression] fold 4/5  train 4096  val 1024  test 1280
+    -> acc 0.738 prec 0.444 rec 0.712 f1 0.547 auc 0.800  (0.0s)
+  [logistic_regression] fold 5/5  train 4096  val 1024  test 1280
+    -> acc 0.741 prec 0.448 rec 0.698 f1 0.546 auc 0.800  (0.0s)
+  [logistic_regression] DONE acc 0.7234 f1 0.5439 auc 0.7989
+
+=== random_forest ===
+  [random_forest] fold 1/5  train 4096  val 1024  test 1280
+    -> acc 0.709 prec 0.423 rec 0.852 f1 0.565 auc 0.819  (0.7s)
+  [random_forest] fold 2/5  train 4096  val 1024  test 1280
+    -> acc 0.773 prec 0.492 rec 0.743 f1 0.592 auc 0.846  (0.7s)
+  [random_forest] fold 3/5  train 4096  val 1024  test 1280
+    -> acc 0.778 prec 0.501 rec 0.709 f1 0.587 auc 0.838  (0.8s)
+  [random_forest] fold 4/5  train 4096  val 1024  test 1280
+    -> acc 0.764 prec 0.482 rec 0.793 f1 0.599 auc 0.834  (0.7s)
+  [random_forest] fold 5/5  train 4096  val 1024  test 1280
+    -> acc 0.753 prec 0.465 rec 0.719 f1 0.565 auc 0.832  (0.7s)
+  [random_forest] DONE acc 0.7555 f1 0.5817 auc 0.8335
+
+=== lstm ===
+  [lstm] fold 1/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4754  val AUC 0.7492
+    epoch  10/50  loss 0.3834  val AUC 0.8278
+    epoch  20/50  loss 0.3509  val AUC 0.8446
+    epoch  30/50  loss 0.3121  val AUC 0.8393
+    epoch  40/50  loss 0.2656  val AUC 0.8176
+    epoch  50/50  loss 0.2146  val AUC 0.8149
+    -> acc 0.773 prec 0.493 rec 0.708 f1 0.581 auc 0.808  (65.5s)
+  [lstm] fold 2/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4987  val AUC 0.8021
+    epoch  10/50  loss 0.3933  val AUC 0.8760
+    epoch  20/50  loss 0.3633  val AUC 0.8704
+    epoch  30/50  loss 0.3287  val AUC 0.8752
+    epoch  40/50  loss 0.2807  val AUC 0.8692
+    epoch  50/50  loss 0.2174  val AUC 0.8276
+    -> acc 0.795 prec 0.529 rec 0.701 f1 0.603 auc 0.818  (59.5s)
+  [lstm] fold 3/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4844  val AUC 0.7619
+    epoch  10/50  loss 0.3937  val AUC 0.8231
+    epoch  20/50  loss 0.3683  val AUC 0.8561
+    epoch  30/50  loss 0.3421  val AUC 0.8480
+    epoch  40/50  loss 0.3016  val AUC 0.8462
+    epoch  50/50  loss 0.2387  val AUC 0.8393
+    -> acc 0.778 prec 0.501 rec 0.839 f1 0.627 auc 0.851  (63.5s)
+  [lstm] fold 4/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4892  val AUC 0.7799
+    epoch  10/50  loss 0.3896  val AUC 0.8470
+    epoch  20/50  loss 0.3542  val AUC 0.8562
+    epoch  30/50  loss 0.3163  val AUC 0.8505
+    epoch  40/50  loss 0.2643  val AUC 0.8316
+    epoch  50/50  loss 0.1973  val AUC 0.8242
+    -> acc 0.778 prec 0.501 rec 0.705 f1 0.586 auc 0.824  (59.3s)
+  [lstm] fold 5/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4987  val AUC 0.7682
+    epoch  10/50  loss 0.3852  val AUC 0.8524
+    epoch  20/50  loss 0.3567  val AUC 0.8689
+    epoch  30/50  loss 0.3279  val AUC 0.8510
+    epoch  40/50  loss 0.2897  val AUC 0.8497
+    epoch  50/50  loss 0.2460  val AUC 0.8268
+    -> acc 0.769 prec 0.486 rec 0.674 f1 0.565 auc 0.831  (60.1s)
+  [lstm] DONE acc 0.7787 f1 0.5924 auc 0.8267
+
+=== gru ===
+  [gru] fold 1/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4783  val AUC 0.7687
+    epoch  10/50  loss 0.3783  val AUC 0.8297
+    epoch  20/50  loss 0.3489  val AUC 0.8454
+    epoch  30/50  loss 0.3162  val AUC 0.8402
+    epoch  40/50  loss 0.2653  val AUC 0.8166
+    epoch  50/50  loss 0.2026  val AUC 0.8027
+    -> acc 0.726 prec 0.435 rec 0.789 f1 0.561 auc 0.806  (91.8s)
+  [gru] fold 2/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4941  val AUC 0.8198
+    epoch  10/50  loss 0.3894  val AUC 0.8700
+    epoch  20/50  loss 0.3652  val AUC 0.8772
+    epoch  30/50  loss 0.3438  val AUC 0.8809
+    epoch  40/50  loss 0.3009  val AUC 0.8636
+    epoch  50/50  loss 0.2416  val AUC 0.8337
+    -> acc 0.754 prec 0.465 rec 0.722 f1 0.566 auc 0.816  (59.1s)
+  [gru] fold 3/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4918  val AUC 0.7658
+    epoch  10/50  loss 0.3874  val AUC 0.8283
+    epoch  20/50  loss 0.3601  val AUC 0.8557
+    epoch  30/50  loss 0.3360  val AUC 0.8514
+    epoch  40/50  loss 0.2972  val AUC 0.8433
+    epoch  50/50  loss 0.2311  val AUC 0.8282
+    -> acc 0.766 prec 0.484 rec 0.775 f1 0.596 auc 0.831  (55.9s)
+  [gru] fold 4/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4855  val AUC 0.7863
+    epoch  10/50  loss 0.3820  val AUC 0.8463
+    epoch  20/50  loss 0.3586  val AUC 0.8496
+    epoch  30/50  loss 0.3266  val AUC 0.8435
+    epoch  40/50  loss 0.2753  val AUC 0.8376
+    epoch  50/50  loss 0.2027  val AUC 0.8161
+    -> acc 0.748 prec 0.462 rec 0.779 f1 0.580 auc 0.827  (51.6s)
+  [gru] fold 5/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4776  val AUC 0.7981
+    epoch  10/50  loss 0.3816  val AUC 0.8485
+    epoch  20/50  loss 0.3540  val AUC 0.8517
+    epoch  30/50  loss 0.3326  val AUC 0.8479
+    epoch  40/50  loss 0.2911  val AUC 0.8409
+    epoch  50/50  loss 0.2246  val AUC 0.8249
+    -> acc 0.728 prec 0.442 rec 0.839 f1 0.579 auc 0.829  (51.2s)
+  [gru] DONE acc 0.7444 f1 0.5760 auc 0.8218
+
+=== temporal_transformer ===
+  [temporal_transformer] fold 1/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.5064  val AUC 0.7261
+    epoch  10/50  loss 0.3978  val AUC 0.7738
+    epoch  20/50  loss 0.5318  val AUC 0.2270
+    epoch  30/50  loss 0.5315  val AUC 0.7717
+    epoch  40/50  loss 0.5315  val AUC 0.2351
+    epoch  50/50  loss 0.5325  val AUC 0.2819
+    -> acc 0.340 prec 0.095 rec 0.232 f1 0.135 auc 0.285  (177.7s)
+  [temporal_transformer] fold 2/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.5144  val AUC 0.8108
+    epoch  10/50  loss 0.4713  val AUC 0.7215
+    epoch  20/50  loss 0.5319  val AUC 0.7786
+    epoch  30/50  loss 0.5321  val AUC 0.7982
+    epoch  40/50  loss 0.5316  val AUC 0.7986
+    epoch  50/50  loss 0.5302  val AUC 0.8005
+    -> acc 0.739 prec 0.445 rec 0.711 f1 0.547 auc 0.785  (185.8s)
+  [temporal_transformer] fold 3/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.5086  val AUC 0.7827
+    epoch  10/50  loss 0.4299  val AUC 0.7544
+    epoch  20/50  loss 0.4579  val AUC 0.7681
+    epoch  30/50  loss 0.5106  val AUC 0.7285
+    epoch  40/50  loss 0.5345  val AUC 0.5088
+    epoch  50/50  loss 0.5303  val AUC 0.6761
+    -> acc 0.677 prec 0.367 rec 0.621 f1 0.462 auc 0.656  (177.8s)
+  [temporal_transformer] fold 4/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.5153  val AUC 0.7873
+    epoch  10/50  loss 0.5363  val AUC 0.8091
+    epoch  20/50  loss 0.5308  val AUC 0.6362
+    epoch  30/50  loss 0.5331  val AUC 0.5797
+    epoch  40/50  loss 0.5314  val AUC 0.6189
+    epoch  50/50  loss 0.5316  val AUC 0.5098
+    -> acc 0.462 prec 0.236 rec 0.635 f1 0.344 auc 0.524  (176.2s)
+  [temporal_transformer] fold 5/5  train 4096  val 1024  test 1280
+    epoch   1/50  loss 0.4815  val AUC 0.7876
+    epoch  10/50  loss 0.4540  val AUC 0.7267
+    epoch  20/50  loss 0.5352  val AUC 0.7526
+    epoch  30/50  loss 0.5327  val AUC 0.7521
+    epoch  40/50  loss 0.5325  val AUC 0.7285
+    epoch  50/50  loss 0.5324  val AUC 0.7324
+    -> acc 0.770 prec 0.486 rec 0.614 f1 0.543 auc 0.750  (191.7s)
+  [temporal_transformer] DONE acc 0.5975 f1 0.4062 auc 0.6000
+
+wrote results/main.json
