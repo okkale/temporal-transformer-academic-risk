@@ -1,9 +1,8 @@
 # Temporal Transformer for Academic Risk Prediction (OULAD)
 
-**Research Implementation & Interactive Analytics Dashboard**  
-*Official repository for "Temporal Transformer for Academic Risk Prediction: A Longitudinal Analysis Using the OULAD Dataset" (Trupti Shinde & Omkar Kale)*
+**Deep Learning Time-Series Pipeline & Interactive Flask Analytics Dashboard**
 
-An attention-based **Temporal Transformer** framework for early student academic risk prediction across **32,593 student-course records** and **10.65M+ Virtual Learning Environment (VLE) interactions**. By fusing weekly academic, behavioural, and temporal traces into a unified sequence representation, the system predicts semester outcomes, identifies **Weeks 6-8** as the critical mid-semester intervention window via self-attention weights, and serves interactive risk predictions through a Flask web dashboard.
+An attention-based **Temporal Transformer** system for early student academic risk prediction across **32,593 student-course records** and **10.65M+ Virtual Learning Environment (VLE) interactions**. By fusing weekly academic, behavioural, and temporal traces into a unified sequence representation, the model predicts semester outcomes, surfaces **Weeks 6-8** as the critical mid-semester intervention window via self-attention weights, and serves live predictions through a local Flask web dashboard.
 
 ---
 
@@ -142,19 +141,4 @@ Multi-head attention outperformed single-head attention (`+0.19%` AUC), while dr
 
 **© 2026 Omkar Kale. All Rights Reserved.**
 
-This repository is published strictly for **academic verification and technical portfolio review** accompanying our research manuscript. Copying, modifying, redistributing, or replicating this codebase, pipeline, dashboard, or figures, in whole or in part, for academic submissions or commercial use is prohibited without prior written permission from the authors.
-
----
-
-## Citation
-
-If you reference this framework or findings, please cite:
-
-```bibtex
-@misc{temporaltransformer,
-  title  = {Temporal Transformer for Academic Risk Prediction: A Longitudinal Analysis Using the OULAD Dataset},
-  author = { Kale Omkar},
-  year   = {2026},
-  note   = {Research Manuscript}
-}
-```
+This repository is shared strictly for **technical portfolio review and verification**. Copying, modifying, redistributing, or replicating this codebase, pipeline, dashboard, or figures, in whole or in part, for academic submissions or commercial use is prohibited without prior written permission from the author.
