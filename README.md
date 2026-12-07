@@ -151,7 +151,7 @@ This repository is published strictly for **academic verification and technical 
 If you reference this framework or findings, please cite:
 
 ```bibtex
-@misc{shinde2026temporaltransformer,
+@misc{temporaltransformer,
   title  = {Temporal Transformer for Academic Risk Prediction: A Longitudinal Analysis Using the OULAD Dataset},
   author = { Kale Omkar},
   year   = {2026},
