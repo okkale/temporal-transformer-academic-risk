@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 paper/
 data/
+models/
+results/*.log
